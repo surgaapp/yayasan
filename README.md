@@ -1,5 +1,9 @@
 # Yayasan Cahaya Addaroin — Aplikasi Terpadu
 
+> 📚 **Dokumentasi terkait:**
+> - [`DEPLOY.md`](./DEPLOY.md) — panduan deploy ke VPS baru
+> - [`ENVIRONMENTS.md`](./ENVIRONMENTS.md) — strategi dev vs prod (branch, env, CI/CD)
+
 Monorepo aplikasi terpadu untuk **Yayasan Cahaya Addaroin** dengan 4 modul:
 
 | Modul | Deskripsi |

@@ -1,0 +1,31 @@
+name: Deploy PROD
+
+# Auto-deploy ke VPS prod setiap push ke branch `main`
+# Disarankan: aktifkan "Required reviewers" di GitHub Environment `production`
+# agar deploy prod butuh approval manual.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-prod
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Deploy ke VPS PROD
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - name: Deploy via SSH
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.PROD_SSH_HOST }}
+          username: ${{ secrets.PROD_SSH_USER }}
+          key: ${{ secrets.PROD_SSH_KEY }}
+          port: ${{ secrets.PROD_SSH_PORT || 22 }}
+          script: |
+            set -e
+            cd ${{ secrets.PROD_APP_DIR }}
+            ./scripts/deploy.sh prod

@@ -16,8 +16,13 @@ build
 .env.production
 .env.development
 .env.staging
+# ...tapi template .example tetap di-commit
 !.env.example
+!.env.development.example
+!.env.production.example
 !**/.env.example
+!**/.env.development.example
+!**/.env.production.example
 
 # secrets & certificates
 *.pem

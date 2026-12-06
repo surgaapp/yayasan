@@ -1,0 +1,29 @@
+name: Deploy DEV
+
+# Auto-deploy ke VPS dev setiap push ke branch `develop`
+on:
+  push:
+    branches: [develop]
+  workflow_dispatch: # bisa dijalankan manual dari tab Actions
+
+concurrency:
+  group: deploy-dev
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: Deploy ke VPS DEV
+    runs-on: ubuntu-latest
+    environment: development
+    steps:
+      - name: Deploy via SSH
+        uses: appleboy/ssh-action@v1.2.0
+        with:
+          host: ${{ secrets.DEV_SSH_HOST }}
+          username: ${{ secrets.DEV_SSH_USER }}
+          key: ${{ secrets.DEV_SSH_KEY }}
+          port: ${{ secrets.DEV_SSH_PORT || 22 }}
+          script: |
+            set -e
+            cd ${{ secrets.DEV_APP_DIR }}
+            ./scripts/deploy.sh dev
