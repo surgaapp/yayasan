@@ -1,0 +1,49 @@
+# dependencies
+node_modules
+.pnpm-store
+
+# build outputs
+dist
+.next
+out
+build
+.turbo
+
+# env — jangan pernah commit file berisi secret
+.env
+.env.local
+.env.*.local
+.env.production
+.env.development
+.env.staging
+!.env.example
+!**/.env.example
+
+# secrets & certificates
+*.pem
+*.key
+*.crt
+*.p12
+.acme/
+
+# logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# editor
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+
+# misc
+coverage
+*.tsbuildinfo
+next-env.d.ts
+
+# prisma
+packages/database/prisma/migrations/dev.db*
+
+# uploads (local dev only)
+.uploads

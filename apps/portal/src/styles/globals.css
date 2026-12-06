@@ -1,0 +1,19 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { --font-sans: 'Inter', system-ui, sans-serif; }
+
+html, body {
+  @apply bg-zinc-50 text-zinc-900 antialiased;
+  /* iOS-like scroll */
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: none;
+}
+html.dark, html.dark body { @apply bg-zinc-950 text-zinc-100; }
+
+/* Native-app feel */
+button, a { -webkit-tap-highlight-color: transparent; }
+
+.safe-top { padding-top: env(safe-area-inset-top); }
+.safe-bottom { padding-bottom: env(safe-area-inset-bottom); }

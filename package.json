@@ -1,0 +1,31 @@
+{
+  "name": "cahaya-addaroin",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Aplikasi Yayasan Cahaya Addaroin — modular monorepo (CMS, Sosial, Pendidikan, Keagamaan)",
+  "packageManager": "pnpm@9.12.0",
+  "engines": {
+    "node": ">=20.11.0"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "typecheck": "turbo run typecheck",
+    "clean": "turbo run clean && rm -rf node_modules",
+    "db:generate": "pnpm --filter @cahaya/database prisma:generate",
+    "db:migrate": "pnpm --filter @cahaya/database prisma:migrate",
+    "db:studio": "pnpm --filter @cahaya/database prisma:studio",
+    "db:seed": "pnpm --filter @cahaya/database seed",
+    "infra:up": "docker compose --env-file .env -f infra/docker-compose.yml up -d",
+    "infra:down": "docker compose --env-file .env -f infra/docker-compose.yml down",
+    "infra:logs": "docker compose --env-file .env -f infra/docker-compose.yml logs -f"
+  },
+  "devDependencies": {
+    "turbo": "^2.3.0",
+    "typescript": "^6.0.3",
+    "prettier": "^3.3.3",
+    "@types/node": "^22.9.0"
+  }
+}
